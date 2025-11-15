@@ -1,0 +1,15 @@
+flows:
+  transfer_money:
+    description: Help users send money to friends and family.
+    steps:
+      - collect: recipient
+      - collect: amount
+        description: the number of US dollars to send
+      - action: utter_transfer_complete
+
+  call_someone:
+    description: 创建会议，并呼叫XXX入会.
+    steps:
+      - collect: username
+        description: 参会人员姓名
+      - action: utter_call_someone

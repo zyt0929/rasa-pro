@@ -1,0 +1,80 @@
+# This file contains the different endpoints your bot can use.
+
+# Server where the models are pulled from.
+# https://rasa.com/docs/rasa-pro/production/model-storage#fetching-models-from-a-server
+
+#models:
+#  url: http://my-server.com/models/default_core@latest
+#  wait_time_between_pulls:  10   # [optional](default: 100)
+
+# Server which runs your custom actions.
+# https://rasa.com/docs/rasa-pro/concepts/custom-actions
+
+action_endpoint:
+  actions_module: "actions"
+
+# Tracker store which is used to store the conversations.
+# By default the conversations are stored in memory.
+# https://rasa.com/docs/rasa-pro/production/tracker-stores
+
+#tracker_store:
+#    type: redis
+#    url: <host of the redis instance, e.g. localhost>
+#    port: <port of your redis instance, usually 6379>
+#    db: <number of your database within redis, e.g. 0>
+#    password: <password used for authentication>
+#    use_ssl: <whether or not the communication is encrypted, default false>
+
+#tracker_store:
+#    type: mongod
+#    url: <url to your mongo instance, e.g. mongodb://localhost:27017>
+#    db: <name of the db within your mongo instance, e.g. rasa>
+#    username: <username used for authentication>
+#    password: <password used for authentication>
+
+# Event broker which all conversation events should be streamed to.
+# https://rasa.com/docs/rasa-pro/production/event-brokers
+
+#event_broker:
+#  url: localhost
+#  username: username
+#  password: password
+#  queue: queue
+
+# Allow rephrasing of responses using a Rasa-hosted model
+nlg:
+  type: rephrase
+  llm:
+    #model_group: rasa_command_generation_model
+    model_group: qwen3_30b_instruct
+
+model_groups:
+#  - id: rasa_command_generation_model
+#    models:
+#      - provider: rasa
+#        model: rasa/command-generator-llama-3.1-8b-instruct
+#        api_base: "https://tutorial-llm.rasa.ai"
+
+  - id: chatglm_glm_4_flash
+    models:
+      - provider: openai
+        model: openai/glm-4-flash
+        api_base: "https://open.bigmodel.cn/api/paas/v4/"
+        api_key: ${OPENAI_API_KEY}
+        extra_body: {"enable_thinking": False}
+
+  - id: qwen3_8b
+    models:
+      - provider: openai
+        model: openai/Qwen3-8B
+        api_base: "https://1520511133688406.cn-shanghai.pai-eas.aliyuncs.com/api/predict/quickstart_deploy_20251104_qr8y/v1/"
+        api_key: ${QWEN3_8B_API_KEY}
+        extra_body: {"enable_thinking": False}
+
+  - id: qwen3_30b_instruct
+    models:
+      - provider: openai
+        model: openai/Qwen3-30B-A3B-Instruct-2507
+        api_base: "https://1520511133688406.cn-shanghai.pai-eas.aliyuncs.com/api/predict/qwen3instruct30b/v1"
+        api_key: ${QWEN3_30B_API_KEY}
+        extra_body: {"enable_thinking": False}

@@ -1,0 +1,28 @@
+{
+  "prompt_template": null,
+  "user_input": null,
+  "llm": {
+    "id": "qwen3_30b_instruct",
+    "models": [
+      {
+        "provider": "openai",
+        "model": "openai/Qwen3-30B-A3B-Instruct-2507",
+        "api_base": "http://1520511133688406.cn-shanghai.pai-eas.aliyuncs.com/api/predict/qwen3instruct30b/v1",
+        "api_key": "${QWEN3_30B_API_KEY}",
+        "extra_body": {
+          "enable_thinking": false
+        }
+      }
+    ]
+  },
+  "flow_retrieval": {
+    "embeddings": {
+      "provider": "openai",
+      "model": "text-embedding-3-large"
+    },
+    "num_flows": 20,
+    "turns_to_embed": 1,
+    "should_embed_slots": true,
+    "active": false
+  }
+}
